@@ -4,9 +4,8 @@ using namespace std;
 class Solution {
 public:
     vector<int> searchRange(vector<int>& nums, int target) {
-        int first = findLast(nums, target); 
-        int last = findFirst(nums, target); 
-
+        int first = findFirst(nums, target); 
+        int last = findLast(nums, target); 
         return {first, last};
     }
 
@@ -14,13 +13,11 @@ private:
     int findFirst(vector<int>& nums, int target) {
         int low = 0, high = nums.size() - 1;
         int ans = -1;
-
-        while (low < high) { 
+        while (low <= high) {
             int mid = low + (high - low) / 2;
-
             if (nums[mid] == target) {
                 ans = mid;
-                high = mid - 1;
+                high = mid - 1;   
             }
             else if (nums[mid] < target) {
                 low = mid + 1;
@@ -29,20 +26,16 @@ private:
                 high = mid - 1;
             }
         }
-
         return ans;
     }
-
     int findLast(vector<int>& nums, int target) {
         int low = 0, high = nums.size() - 1;
         int ans = -1;
-
         while (low <= high) {
             int mid = low + (high - low) / 2;
-
             if (nums[mid] == target) {
                 ans = mid;
-                high = mid - 1; 
+                low = mid + 1;   
             }
             else if (nums[mid] < target) {
                 low = mid + 1;
@@ -51,7 +44,6 @@ private:
                 high = mid - 1;
             }
         }
-
         return ans;
     }
 };
