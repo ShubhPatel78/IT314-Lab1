@@ -8,7 +8,6 @@ public:
         int last = findLast(nums, target); 
         return {first, last};
     }
-
 private:
     int findFirst(vector<int>& nums, int target) {
         int low = 0, high = nums.size() - 1;
